@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexviro Datorer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#05070d;
+color:white;
+overflow-x:hidden;
+}
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.75);
+backdrop-filter:blur(15px);
+z-index:1000;
+border-bottom:1px solid rgba(47,140,255,.2);
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+color:#2f8cff;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:#2f8cff;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 20px 40px;
+background:
+radial-gradient(circle at center, rgba(47,140,255,.2), transparent 60%);
+}
+
+.hero img{
+width:340px;
+max-width:90%;
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+.hero h1{
+font-size:70px;
+margin-top:20px;
+background:linear-gradient(90deg,#fff,#2f8cff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:22px;
+color:#b8c7ff;
+margin-top:10px;
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:15px 35px;
+background:#2f8cff;
+color:white;
+text-decoration:none;
+border-radius:12px;
+font-weight:600;
+box-shadow:0 0 20px rgba(47,140,255,.6);
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+section{
+padding:90px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:42px;
+margin-bottom:50px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+padding:30px;
+border-radius:20px;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px rgba(47,140,255,.4);
+}
+
+.card h3{
+margin-bottom:10px;
+color:#2f8cff;
+}
+
+.about{
+max-width:900px;
+margin:auto;
+text-align:center;
+line-height:1.8;
+font-size:18px;
+color:#d0d0d0;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-top:50px;
+}
+
+.stat{
+background:rgba(255,255,255,.05);
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+.stat h2{
+font-size:42px;
+color:#2f8cff;
+}
+
+form{
+max-width:700px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input,select,textarea{
+padding:15px;
+border:none;
+border-radius:12px;
+background:#111827;
+color:white;
+}
+
+button{
+padding:15px;
+border:none;
+border-radius:12px;
+background:#2f8cff;
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 0 20px rgba(47,140,255,.6);
+}
+
+.tiktok-box{
+text-align:center;
+margin-top:30px;
+}
+
+.tiktok-btn{
+display:inline-block;
+padding:15px 30px;
+text-decoration:none;
+color:white;
+font-weight:600;
+border-radius:12px;
+background:linear-gradient(90deg,#ff0050,#00f2ea);
+}
+
+footer{
+background:#070b14;
+padding:50px 20px;
+text-align:center;
+margin-top:50px;
+}
+
+footer h3{
+margin-bottom:10px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+nav{
+padding:15px 5%;
+}
+
+nav ul{
+gap:12px;
+font-size:14px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">NEXVIRO</div>
+
+<ul>
+<li><a href="#hem">Hem</a></li>
+<li><a href="#tjanster">Tjänster</a></li>
+<li><a href="#om">Om Oss</a></li>
+<li><a href="#boka">Boka</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="hem">
+
+<img src="logo.jpg" alt="Nexviro Logo">
+
+<h1>NEXVIRO DATORER</h1>
+
+<p>Build • Upgrade • Dominate</p>
+
+<a href="#boka" class="btn">Boka Service</a>
+
+</section>
+
+<section id="tjanster">
+
+<h2 class="section-title">Våra Tjänster</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🪟 Windows Installation</h3>
+<p>Installation av Windows 10 och 11.</p>
+</div>
+
+<div class="card">
+<h3>⚡ Datoroptimering</h3>
+<p>Gör din dator snabbare och effektivare.</p>
+</div>
+
+<div class="card">
+<h3>🛠 PC-Bygge</h3>
+<p>Skräddarsydda gaming- och arbetsdatorer.</p>
+</div>
+
+<div class="card">
+<h3>🔧 Felsökning</h3>
+<p>Vi hittar och löser datorproblem.</p>
+</div>
+
+<div class="card">
+<h3>🛡 Virusborttagning</h3>
+<p>Skydda din dator och dina filer.</p>
+</div>
+
+<div class="card">
+<h3>🚀 Uppgraderingar</h3>
+<p>RAM, SSD, grafikkort och mer.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="om">
+
+<h2 class="section-title">Om Nexviro</h2>
+
+<div class="about">
+
+Nexviro Datorer erbjuder professionell hjälp med datorbyggen,
+Windows-installationer, optimering, felsökning och uppgraderingar.
+Vi fokuserar på kvalitet, snabb service och nöjda kunder.
+
+<div class="stats">
+
+<div class="stat">
+<h2>100+</h2>
+<p>Nöjda kunder</p>
+</div>
+
+<div class="stat">
+<h2>200+</h2>
+<p>Datorer servade</p>
+</div>
+
+<div class="stat">
+<h2>24h</h2>
+<p>Snabb respons</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="boka">
+
+<h2 class="section-title">Boka Service</h2>
+
+<form action="https://formsubmit.co/Nexvirodatorer46@gmail.com" method="POST">
+
+<input type="text" name="namn" placeholder="Namn" required>
+
+<input type="email" name="email" placeholder="E-post" required>
+
+<input type="tel" name="telefon" placeholder="Telefonnummer">
+
+<select name="tjanst">
+<option>Windows Installation</option>
+<option>Datorrensning</option>
+<option>PC-Bygge</option>
+<option>Felsökning</option>
+<option>Virusborttagning</option>
+<option>Uppgradering</option>
+<option>Windows 11 Home/Pro Retail key 170krst swish nummer och koden tillkommer efter bookning betalning</option>
+</select>
+
+<textarea rows="5" name="beskrivning" placeholder="Beskriv vad du behöver hjälp med"></textarea>
+
+<button type="submit">Skicka Bokning</button>
+
+</form>
+
+<div class="tiktok-box">
+<a class="tiktok-btn" href="https://vm.tiktok.com/ZNRTq372b/" target="_blank">
+🎵 Besök vår TikTok
+</a>
+</div>
+
+</section>
+
+<footer>
+
+<h3>NEXVIRO DATORER</h3>
+
+<p>📧 Nexvirodatorer46@gmail.com</p>
+<p>📞 0763162654
+
+
+<p style="margin-top:15px;">
+🎵 TikTok: @Nexviro Datorer
+</p>
+
+<p style="margin-top:20px;">
+© 2026 Nexviro Datorer
+</p>
+
+</footer>
+
+</body>
+</html>
